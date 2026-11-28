@@ -9,9 +9,17 @@
 		}
 	}
 	@embedded_survey path /index.php/447774 /index.php/447774/*
-	header @embedded_survey {
-		-X-Frame-Options
-		+Content-Security-Policy "frame-ancestors 'self' http://localhost:5174"
+	handle @embedded_survey {
+		header {
+			-X-Frame-Options
+			+Content-Security-Policy "frame-ancestors 'self' http://localhost:5174"
+		}
+		reverse_proxy limesurvey:8080 {
+			header_down Set-Cookie "(?i)^((?:PHPSESSID|YII_CSRF_TOKEN)=[^;]*(?:;[^;]*)*); *SameSite=[^;]*" "$1"
+			header_down Set-Cookie "(?i)^((?:PHPSESSID|YII_CSRF_TOKEN)=.*)$" "$1; Secure; SameSite=None"
+		}
 	}
-	reverse_proxy limesurvey:8080
+	handle {
+		reverse_proxy limesurvey:8080
+	}
 }

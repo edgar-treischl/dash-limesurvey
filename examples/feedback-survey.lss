@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+  <LimeSurveyDocType>Survey</LimeSurveyDocType>
+  <DBVersion>703</DBVersion>
+  <languages><language>en</language></languages>
+  <groups>
+    <fields><fieldname>gid</fieldname><fieldname>sid</fieldname><fieldname>group_order</fieldname><fieldname>grelevance</fieldname></fields>
+    <rows><row><gid>1</gid><sid>100000</sid><group_order>0</group_order><grelevance>1</grelevance></row></rows>
+  </groups>
+  <group_l10ns>
+    <fields><fieldname>id</fieldname><fieldname>gid</fieldname><fieldname>group_name</fieldname><fieldname>description</fieldname><fieldname>language</fieldname></fields>
+    <rows><row><id>1</id><gid>1</gid><group_name>Feedback</group_name><description>Tell us about your experience.</description><language>en</language></row></rows>
+  </group_l10ns>
+  <questions>
+    <fields><fieldname>qid</fieldname><fieldname>parent_qid</fieldname><fieldname>sid</fieldname><fieldname>gid</fieldname><fieldname>type</fieldname><fieldname>title</fieldname><fieldname>other</fieldname><fieldname>mandatory</fieldname><fieldname>encrypted</fieldname><fieldname>question_order</fieldname><fieldname>scale_id</fieldname><fieldname>same_default</fieldname><fieldname>relevance</fieldname><fieldname>question_theme_name</fieldname><fieldname>same_script</fieldname></fields>
+    <rows>
+      <row><qid>1</qid><parent_qid>0</parent_qid><sid>100000</sid><gid>1</gid><type>5</type><title>rating</title><other>N</other><mandatory>Y</mandatory><encrypted>N</encrypted><question_order>0</question_order><scale_id>0</scale_id><same_default>0</same_default><relevance>1</relevance><question_theme_name>5pointchoice</question_theme_name><same_script>0</same_script></row>
+      <row><qid>2</qid><parent_qid>0</parent_qid><sid>100000</sid><gid>1</gid><type>T</type><title>comments</title><other>N</other><mandatory>N</mandatory><encrypted>N</encrypted><question_order>1</question_order><scale_id>0</scale_id><same_default>0</same_default><relevance>1</relevance><question_theme_name>longfreetext</question_theme_name><same_script>0</same_script></row>
+    </rows>
+  </questions>
+  <question_l10ns>
+    <fields><fieldname>id</fieldname><fieldname>qid</fieldname><fieldname>question</fieldname><fieldname>help</fieldname><fieldname>language</fieldname></fields>
+    <rows>
+      <row><id>1</id><qid>1</qid><question>How would you rate your experience?</question><help>Choose from 1 (poor) to 5 (excellent).</help><language>en</language></row>
+      <row><id>2</id><qid>2</qid><question>What could we improve?</question><help>Optional</help><language>en</language></row>
+    </rows>
+  </question_l10ns>
+  <surveys>
+    <fields><fieldname>sid</fieldname><fieldname>language</fieldname><fieldname>format</fieldname><fieldname>template</fieldname><fieldname>anonymized</fieldname><fieldname>listpublic</fieldname><fieldname>access_mode</fieldname></fields>
+    <rows><row><sid>100000</sid><language>en</language><format>G</format><template>inherit</template><anonymized>Y</anonymized><listpublic>Y</listpublic><access_mode>O</access_mode></row></rows>
+  </surveys>
+  <surveys_languagesettings>
+    <fields><fieldname>surveyls_survey_id</fieldname><fieldname>surveyls_language</fieldname><fieldname>surveyls_title</fieldname><fieldname>surveyls_description</fieldname><fieldname>surveyls_welcometext</fieldname><fieldname>surveyls_endtext</fieldname><fieldname>surveyls_dateformat</fieldname><fieldname>surveyls_numberformat</fieldname></fields>
+    <rows><row><surveyls_survey_id>100000</surveyls_survey_id><surveyls_language>en</surveyls_language><surveyls_title>Example feedback survey</surveyls_title><surveyls_description>A short example survey for testing LimeSurvey.</surveyls_description><surveyls_welcometext>Welcome! Please share your feedback.</surveyls_welcometext><surveyls_endtext>Thank you for your feedback.</surveyls_endtext><surveyls_dateformat>1</surveyls_dateformat><surveyls_numberformat>0</surveyls_numberformat></row></rows>
+  </surveys_languagesettings>
+</document>

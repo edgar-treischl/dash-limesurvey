@@ -40,6 +40,17 @@ Open LimeSurvey:
 
 Complete the initial installation if prompted.
 
+## Example survey
+
+`make start` automatically imports `examples/feedback-survey.lss` if the
+example survey is missing, including after `make clean`. Subsequent starts
+leave the existing example unchanged. The example contains a rating and an
+optional feedback question and is owned by the configured administrator.
+
+Preview it from the survey editor, or activate it to collect responses and
+show it on the public survey list. You can also import the file manually using
+**Import survey** in the admin interface.
+
 ## Useful commands
 
 Start:

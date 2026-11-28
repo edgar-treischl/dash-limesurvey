@@ -50,9 +50,18 @@ services:
 
     volumes:
       - limesurvey_uploads:/var/www/html/upload
+      - ./examples:/opt/limesurvey-examples:ro
+      - ./config/commands:/opt/limesurvey-commands:ro
 
     networks:
       - limesurvey
+
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/index.php/admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
 
 volumes:
   db_data:

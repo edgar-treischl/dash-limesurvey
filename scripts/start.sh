@@ -8,7 +8,10 @@ if [ ! -f .env ]; then
   exit 1
 fi
 
-docker compose up -d
+docker compose up -d --wait --wait-timeout 180
+docker compose exec -T --user www-data \
+  -e YII_CONSOLE_COMMANDS=/opt/limesurvey-commands \
+  limesurvey php application/commands/console.php seedexample
 
 echo "LimeSurvey containers started."
 echo "Open: http://localhost:8080"

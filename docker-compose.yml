@@ -1,0 +1,63 @@
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: limesurvey-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - limesurvey
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  limesurvey:
+    image: ${LS_IMAGE:-martialblog/limesurvey:7-apache}
+    container_name: limesurvey
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_TYPE: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_MYSQL_ENGINE: InnoDB
+
+      ADMIN_USER: ${LS_ADMIN_USER}
+      ADMIN_NAME: ${LS_ADMIN_NAME}
+      ADMIN_PASSWORD: ${LS_ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${LS_ADMIN_EMAIL}
+
+      PUBLIC_URL: ${LS_PUBLIC_URL}
+      URL_FORMAT: path
+      DEBUG: "0"
+      LISTEN_PORT: 8080
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      - limesurvey_uploads:/var/www/html/upload
+
+    networks:
+      - limesurvey
+
+volumes:
+  db_data:
+  limesurvey_uploads:
+
+networks:
+  limesurvey:
+    driver: bridge

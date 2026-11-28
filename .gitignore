@@ -1,0 +1,17 @@
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+.idea/
+.vscode/
+
+*.log
+*.sql
+*.sql.gz
+*.tar.gz
+
+data/*
+!data/.gitkeep
+

@@ -18,10 +18,6 @@ rm:
 	@echo "Warning: removing the LimeSurvey container also removes its unpersisted encryption keys."
 	docker compose rm -sf
 
-rm-all:
-	@echo "Warning: removing the LimeSurvey container also removes its unpersisted encryption keys."
-	docker compose -f docker-compose.yml -f docker-compose.prod.yml down
-
 clean:
 	@echo "Warning: removing containers and volumes permanently deletes the database, uploads, and encryption keys."
 	docker compose down --volumes

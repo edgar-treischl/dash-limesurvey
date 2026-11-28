@@ -8,5 +8,10 @@
 			profile shortlived
 		}
 	}
+	@embedded_survey path /index.php/447774 /index.php/447774/*
+	header @embedded_survey {
+		-X-Frame-Options
+		+Content-Security-Policy "frame-ancestors 'self' http://localhost:5174"
+	}
 	reverse_proxy limesurvey:8080
 }

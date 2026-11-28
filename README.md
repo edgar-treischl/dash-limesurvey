@@ -3,6 +3,12 @@
 
 Docker-based LimeSurvey Community Edition installation.
 
+Test Survey:
+```
+https://165.22.158.129/index.php/admin/authentication/sa/login
+https://165.22.158.129/index.php/447774?newtest=Y
+```
+
 ## Requirements
 
 - Docker Engine

@@ -12,7 +12,7 @@
 	handle @embedded_survey {
 		header {
 			-X-Frame-Options
-			+Content-Security-Policy "frame-ancestors 'self' http://localhost:5174"
+			+Content-Security-Policy "frame-ancestors 'self' http://localhost:5174 https://edgar-treischl.github.io"
 		}
 		reverse_proxy limesurvey:8080 {
 			header_down Set-Cookie "(?i)^((?:PHPSESSID|YII_CSRF_TOKEN)=[^;]*(?:;[^;]*)*); *SameSite=[^;]*" "$1"

@@ -8,6 +8,7 @@ Docker-based LimeSurvey Community Edition installation.
 - Docker Engine
 - Docker Compose v2
 - Git
+- Make
 
 ## Setup
 
@@ -29,8 +30,7 @@ Edit `.env` and set strong passwords.
 Start LimeSurvey:
 
 ```bash
-chmod +x scripts/*.sh
-./scripts/start.sh
+make start
 ```
 
 Open LimeSurvey:
@@ -45,14 +45,32 @@ Complete the initial installation if prompted.
 Start:
 
 ```bash
-docker compose up -d
+make start
 ```
 
 Stop:
 
 ```bash
-docker compose down
+make stop
 ```
+
+Remove the containers (the database and upload volumes are retained):
+
+```bash
+make rm
+```
+
+The generated encryption keys are not stored in a volume. Preserve
+`/var/www/html/application/config/security.php` before removing or recreating
+the LimeSurvey container, or encrypted data may become inaccessible.
+
+Remove containers, network and volumes:
+
+```bash
+make clean
+```
+
+This permanently deletes the database, uploads and unpersisted encryption keys.
 
 View logs:
 

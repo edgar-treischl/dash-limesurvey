@@ -129,6 +129,34 @@ show it on the public survey list. You can also import the file manually using
 
 ## Useful commands
 
+### Probe metadata for a native React survey
+
+Enable **JSON-RPC** under LimeSurvey **Global settings > Interfaces > RPC
+interface enabled**, then run:
+
+```bash
+./scripts/probe-survey-api.sh https://165.22.158.129 447774
+```
+
+Requires `curl` and `jq`. The script prompts for API credentials; for automation,
+provide `LS_API_USER` and `LS_API_PASSWORD` through your environment (never in
+frontend code). The account needs `surveycontent` and `surveylocale` read
+permissions. The script does not source `.env`.
+
+It exports localized survey text, groups, questions and subquestions, answer
+options, attributes, defaults, relevance expressions, and response-field mappings
+to `data/survey-447774.json` (ignored by Git). Optional third and fourth arguments
+select a new output path and language. Existing files are not overwritten.
+
+Exit code `0` means metadata extraction completed, `1` indicates an API/configuration
+failure, and `2` means expected survey/group/question properties are missing; inspect
+the exported report. This is read-only apart from creating/releasing an API
+session: no responses or participant data are retrieved or written.
+
+Successful extraction does not supply a React renderer or reproduce LimeSurvey's
+ExpressionScript, validation, branching, or submission lifecycle. Keep the API
+behind a backend and sanitize survey HTML before rendering.
+
 Start:
 
 ```bash

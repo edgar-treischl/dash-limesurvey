@@ -1,12 +1,12 @@
 
-# LimeSurvey Server
+# Test LimeSurvey for Dash
 
 Docker-based LimeSurvey Community Edition installation.
 
 Test Survey:
 ```
-https://165.22.158.129/index.php/admin/authentication/sa/login
-https://165.22.158.129/index.php/447774?newtest=Y
+https://ip/index.php/admin/authentication/sa/login
+https://ip/index.php/447774?newtest=Y
 ```
 
 ## Requirements
@@ -18,20 +18,13 @@ https://165.22.158.129/index.php/447774?newtest=Y
 
 ## Setup
 
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd limesurvey-server
-```
-
 Create environment configuration:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` and set strong passwords.
+Edit `.env` and set passwords.
 
 Start LimeSurvey:
 
@@ -51,7 +44,7 @@ Complete the initial installation if prompted.
 On a VM using UFW, add rules for inbound TCP ports 80 and 443:
 
 ```bash
-sudo ./scripts/open-web-ports.sh https://165.22.158.129
+sudo ./scripts/open-web-ports.sh https://ip
 ```
 
 The script does not enable UFW; check the displayed status and preserve SSH
@@ -62,8 +55,8 @@ the cloud firewall to enforce network restrictions.
 Set these values in `.env`, using your VM's public IP address:
 
 ```dotenv
-LS_HOST=165.22.158.129
-LS_PUBLIC_URL=https://165.22.158.129
+LS_HOST=ip
+LS_PUBLIC_URL=ip
 ```
 
 Use the same IP address in both values. Caddy obtains and renews a
@@ -102,7 +95,7 @@ This target does not recreate the application container, protecting its
 encryption keys. After changing application settings or images, follow the key-preserving
 recreation steps above before running it again.
 
-Open `https://165.22.158.129/index.php/admin`. Use both Compose files for
+Open `ip/index.php/admin`. Use both Compose files for
 subsequent production operations, for example:
 
 ```bash
@@ -135,7 +128,7 @@ Enable **JSON-RPC** under LimeSurvey **Global settings > Interfaces > RPC
 interface enabled**, then run:
 
 ```bash
-./scripts/probe-survey-api.sh https://165.22.158.129 447774
+./scripts/probe-survey-api.sh https://ip 447774
 ```
 
 Requires `curl` and `jq`. The script prompts for API credentials; for automation,
@@ -187,24 +180,6 @@ make clean
 
 This permanently deletes the database, uploads and unpersisted encryption keys.
 
-View logs:
-
-```bash
-docker compose logs -f
-```
-
-Check containers:
-
-```bash
-docker compose ps
-```
-
-Update images:
-
-```bash
-docker compose pull
-docker compose up -d
-```
 
 ## Persistent storage
 

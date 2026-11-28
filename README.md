@@ -40,6 +40,76 @@ Open LimeSurvey:
 
 Complete the initial installation if prompted.
 
+## Production deployment
+
+On a VM using UFW, add rules for inbound TCP ports 80 and 443:
+
+```bash
+sudo ./scripts/open-web-ports.sh https://165.22.158.129
+```
+
+The script does not enable UFW; check the displayed status and preserve SSH
+access before enabling a firewall. Also allow these ports in the cloud
+provider's firewall. Docker-published ports can bypass UFW filtering, so use
+the cloud firewall to enforce network restrictions.
+
+Set these values in `.env`, using your VM's public IP address:
+
+```dotenv
+LS_HOST=165.22.158.129
+LS_PUBLIC_URL=https://165.22.158.129
+```
+
+Use the same IP address in both values. Caddy obtains and renews a
+publicly trusted Let's Encrypt HTTPS certificate automatically. IP address
+certificates expire after about six days, so keep Caddy running and preserve
+the `caddy_data` volume for renewal. Port 8080 remains accessible only from
+the VM itself.
+
+If you later acquire a domain, point its DNS record to the VM and replace the
+IP address in both values with that domain.
+
+For an existing installation, changing `LS_PUBLIC_URL` requires recreating
+the application container. Preserve its encryption keys and copy them into
+the new container **before starting it**:
+
+```bash
+backup_dir="$(mktemp -d "$HOME/limesurvey-keys.XXXXXXXX")" &&
+docker cp limesurvey:/var/www/html/application/config/security.php "$backup_dir/security.php" &&
+chmod 644 "$backup_dir/security.php" &&
+echo "Encryption key backup: $backup_dir/security.php" &&
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up --no-start --no-deps limesurvey &&
+docker cp "$backup_dir/security.php" limesurvey:/var/www/html/application/config/security.php &&
+chmod 600 "$backup_dir/security.php"
+```
+
+Keep the backup securely; the directory created by `mktemp` is private.
+Skip this step for a new installation.
+
+Start the application and proxy:
+
+```bash
+make prod-start
+```
+
+This target does not recreate the application container, protecting its
+encryption keys. After changing application settings or images, follow the key-preserving
+recreation steps above before running it again.
+
+Open `https://165.22.158.129/index.php/admin`. Use both Compose files for
+subsequent production operations, for example:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
+docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f
+docker compose -f docker-compose.yml -f docker-compose.prod.yml down
+```
+
+The other `make` commands do not include the production proxy. As with the
+database and uploads, back up the encryption keys before any container
+recreation. Never add `-v` to `down` unless deleting all persistent data is
+intentional.
+
 ## Example survey
 
 `make start` automatically imports `examples/feedback-survey.lss` if the
@@ -108,6 +178,7 @@ Docker volumes:
 
 - db_data: MariaDB database
 - limesurvey_uploads: LimeSurvey uploads, themes and plugins
+- caddy_data and caddy_config: production proxy certificates and configuration
 
 IMPORTANT: Never run `docker compose down -v`
 unless you intentionally want to delete persistent data.

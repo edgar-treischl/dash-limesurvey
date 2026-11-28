@@ -1,7 +1,11 @@
-.PHONY: start stop rm clean
+.PHONY: start prod-start stop rm clean
 
 start:
 	@bash scripts/start.sh
+
+prod-start:
+	docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --wait --wait-timeout 180 --no-recreate limesurvey
+	docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --wait --wait-timeout 180 --no-deps caddy
 
 stop:
 	docker compose stop

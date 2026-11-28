@@ -1,0 +1,22 @@
+services:
+  caddy:
+    image: caddy:2.11
+    restart: unless-stopped
+    depends_on:
+      limesurvey:
+        condition: service_healthy
+    environment:
+      LS_HOST: ${LS_HOST:?Set LS_HOST to the public IP address or domain}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - limesurvey
+
+volumes:
+  caddy_data:
+  caddy_config:

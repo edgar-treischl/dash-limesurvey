@@ -6,6 +6,7 @@ start:
 prod-start:
 	docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --wait --wait-timeout 180 --no-recreate limesurvey
 	docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --wait --wait-timeout 180 --no-deps caddy
+	docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 
 stop:
 	docker compose stop

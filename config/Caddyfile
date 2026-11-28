@@ -1,3 +1,7 @@
+{
+	default_sni {$LS_HOST}
+}
+
 {$LS_HOST} {
 	tls {
 		issuer acme {
